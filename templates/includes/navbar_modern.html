@@ -1,0 +1,94 @@
+<!-- Modern Navigation Bar -->
+<nav class="gradient-primary shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                    <i class="fas fa-leaf text-green-600 text-lg"></i>
+                </div>
+            </div>
+            
+            <!-- Center Menu -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="/" class="text-white hover:text-green-100 transition">Home</a>
+                <a href="/farm/" class="text-white hover:text-green-100 transition">Farm Projects</a>
+                <a href="/blog/" class="text-white hover:text-green-100 transition">Blog</a>
+            </div>
+            
+            <!-- Right Menu -->
+            <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="relative text-white hover:text-gray-100 transition" id="notification-btn">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span id="notification-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                        <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl p-4 max-h-96 overflow-y-auto">
+                            <h3 class="font-bold text-gray-800 mb-3">Notifications</h3>
+                            <div class="text-center text-gray-500 py-4">No new notifications</div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 text-white hover:text-gray-100 transition" id="user-menu-btn">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-green-600"></i>
+                            </div>
+                            <span class="hidden sm:inline text-sm">{{ user.first_name }}</span>
+                        </button>
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl divide-y">
+                            <a href="/accounts/dashboard/" class="block px-4 py-2 hover:bg-gray-100 text-gray-800">Dashboard</a>
+                            <a href="/accounts/profile/" class="block px-4 py-2 hover:bg-gray-100 text-gray-800">Profile</a>
+                            <a href="/accounts/my-investments/" class="block px-4 py-2 hover:bg-gray-100 text-gray-800">My Investments</a>
+                            <a href="/accounts/settings/" class="block px-4 py-2 hover:bg-gray-100 text-gray-800">Settings</a>
+                            <a href="/accounts/logout/" class="block px-4 py-2 hover:bg-gray-100 text-red-600 font-semibold">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="/accounts/login/" class="text-white hover:text-gray-100 transition">Login</a>
+                    <a href="/accounts/register/" class="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">Sign Up</a>
+                {% endif %}
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="lg:hidden text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // User Menu Toggle
+    const userMenuBtn = document.getElementById('user-menu-btn');
+    const userDropdown = document.getElementById('user-dropdown');
+    
+    if (userMenuBtn) {
+        userMenuBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('hidden');
+        });
+    }
+    
+    // Notification Toggle
+    const notificationBtn = document.getElementById('notification-btn');
+    const notificationDropdown = document.getElementById('notification-dropdown');
+    
+    if (notificationBtn) {
+        notificationBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('hidden');
+        });
+    }
+    
+    // Close dropdowns on click outside
+    document.addEventListener('click', function() {
+        if (userDropdown) userDropdown.classList.add('hidden');
+        if (notificationDropdown) notificationDropdown.classList.add('hidden');
+    });
+});
+</script>

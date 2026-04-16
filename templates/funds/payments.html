@@ -1,0 +1,336 @@
+{% extends 'base_modern_public.html' %}
+
+{% load static %}
+
+{% block title %}Review & Fund Your Project - Growagri{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="bg-gradient-to-br from-primary-600 to-primary-700 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">Review Your Investment</h1>
+        <p class="text-xl text-primary-100">Complete your funding for agricultural projects</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Order Details & Payment Info -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- Bank Information -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-university text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Bank Transfer Information</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Bank Name</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.bank_name }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Account Name</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.account_name }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Account Number</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.account_number }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Branch Name</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.branch_name }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if order.payment_method == 'PayPal' %}
+                <!-- PayPal Information -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fab fa-paypal text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">PayPal Payment Information</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">PayPal Account Name</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.paypal_account_name }}</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">PayPal Email</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ order.paypal_email }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% elif order.payment_method == 'Stripe' %}
+                <!-- Stripe Information -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-sky-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-credit-card text-sky-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Stripe Payment</h3>
+                    </div>
+                    <p class="text-gray-600">You selected Stripe. Click the Stripe button at the right to complete your secure card payment.</p>
+                </div>
+                {% endif %}
+
+                <!-- Project Review -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-clipboard-check text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Project Review</h3>
+                    </div>
+
+                    <!-- Investment Summary Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unit Price</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                {% for cart_item in cart_items %}
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+                                                    <i class="fas fa-seedling text-primary-600"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">{{ cart_item.product.farm_name }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">{{ cart_item.quantity }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${{ cart_item.product.price }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${{ cart_item.sub_total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Summary & Actions -->
+            <div class="space-y-6">
+
+                <!-- Order Summary -->
+                <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Investment Summary</h3>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Payment Method</span>
+                            <span class="text-gray-900 font-medium">{{ order.payment_method }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Subtotal</span>
+                            <span class="text-gray-900 font-medium">${{ total }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Processing Fee</span>
+                            <span class="text-gray-900 font-medium">$0.00</span>
+                        </div>
+                        <div class="border-t border-gray-200 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-gray-900">Total Investment</span>
+                                <span class="text-2xl font-bold text-primary-600">${{ total }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expected Returns Info -->
+                    <div class="mt-6 p-4 bg-primary-50 rounded-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-chart-line text-primary-600 text-lg"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-sm font-medium text-primary-800">Expected Returns</h4>
+                                <p class="text-sm text-primary-700 mt-1">
+                                    Projects typically return 15-25% ROI within 6-12 months based on crop cycles and market conditions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if order.payment_method == 'PayPal' %}
+                    <!-- PayPal Payment Button -->
+                    <div class="mt-6">
+                        <div id="paypal-button-container" class="w-full"></div>
+                    </div>
+                    {% elif order.payment_method == 'Stripe' %}
+                    <!-- Stripe Payment Button -->
+                    <div class="mt-6">
+                        <button id="stripe-button" type="button" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                            <i class="fas fa-credit-card mr-2"></i> Pay with Stripe
+                        </button>
+                    </div>
+                    {% endif %}
+
+                    <!-- Security Notice -->
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-shield-alt text-gray-600 text-lg"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-sm font-medium text-gray-800">Secure Payment</h4>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Your payment is processed securely using the selected payment method.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help & Support -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Need Help?</h4>
+                    <div class="space-y-3">
+                        <a href="{% url 'contact' %}" class="flex items-center text-primary-600 hover:text-primary-700">
+                            <i class="fas fa-envelope mr-3"></i>
+                            Contact Support
+                        </a>
+                        <a href="#" class="flex items-center text-primary-600 hover:text-primary-700">
+                            <i class="fas fa-question-circle mr-3"></i>
+                            FAQ
+                        </a>
+                        <a href="{% url 'funders' %}" class="flex items-center text-primary-600 hover:text-primary-700">
+                            <i class="fas fa-info-circle mr-3"></i>
+                            Investor Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://www.paypal.com/sdk/js?client-id=AX_2haOlinwD4-8lCyI_nUDpMIjRlObc31PHC6isS2KQt2q-ylIDYy5_1CbivtPbwa2pb1iXSAgU1vHG&currency=USD"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    const amount = "{{ total }}";
+    const paymentUrl = "{% url 'payments' %}";
+    const stripeSessionUrl = "{% url 'create_stripe_session' %}";
+    const csrftoken = getCookie('csrftoken');
+    const orderID = "{{ order.order_number }}";
+    const paymentMethod = "{{ order.payment_method }}";
+    const stripePublicKey = "{{ stripe_public_key|escapejs }}";
+
+    if (paymentMethod === 'PayPal') {
+        paypal.Buttons({
+            style: {
+                color: 'blue',
+                shape: 'rect',
+                label: 'pay',
+                height: 45,
+                layout: 'horizontal'
+            },
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: amount
+                        }
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    fetch(paymentUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrftoken,
+                        },
+                        body: JSON.stringify({
+                            orderID: orderID,
+                            transID: details.id,
+                            payment_method: paymentMethod,
+                            status: details.status,
+                            amount: amount,
+                        }),
+                    }).then(() => {
+                        window.location.href = '/';
+                    });
+                });
+            }
+        }).render('#paypal-button-container');
+    }
+
+    if (paymentMethod === 'Stripe') {
+        if (!stripePublicKey) {
+            document.getElementById('stripe-button').disabled = true;
+            alert('Stripe is not configured. Please contact support or set your Stripe API keys.');
+        } else {
+            const stripe = Stripe(stripePublicKey);
+            document.getElementById('stripe-button').addEventListener('click', function() {
+                fetch(stripeSessionUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken,
+                    },
+                    body: JSON.stringify({
+                        orderNumber: orderID
+                    }),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error(data.error || data.details);
+                        alert('Stripe checkout could not be started: ' + (data.error || data.details));
+                    } else if (data.url) {
+                        window.location = data.url;
+                    } else {
+                        console.error('Unexpected Stripe response', data);
+                        alert('Stripe checkout could not be started.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Stripe session request failed', error);
+                    alert('Stripe checkout failed. Please refresh and try again.');
+                });
+            });
+        }
+    }
+</script>
+{% endblock %}

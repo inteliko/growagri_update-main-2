@@ -1,0 +1,254 @@
+
+{% extends "base_modern_public.html" %}
+
+{% load static %}
+
+{% block title %}About Us - Growagri{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary-600 to-primary-700 text-white py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">About Growagri</h1>
+                <p class="text-xl text-primary-100 leading-relaxed mb-8">
+                    We are a diverse, ambitious team excited about what we do. We aim to build a culture, focusing on people over process. We believe in a Dream Team where great and good people can work together to bring about a revolutionary change that benefits mankind.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="{% url 'farm' %}" class="bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors duration-200">
+                        Explore Projects
+                    </a>
+                    <a href="{% url 'contact' %}" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary-700 transition-colors duration-200">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="{% static 'images/supply_chain.jpeg' %}" alt="Growagri Team" class="rounded-xl shadow-2xl w-full">
+                <div class="absolute -bottom-6 -left-6 bg-primary-600 text-white p-4 rounded-lg shadow-lg">
+                    <div class="text-2xl font-bold">500+</div>
+                    <div class="text-sm">Projects Funded</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            <!-- Mission -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl">
+                <div class="flex items-center mb-6">
+                    <div class="bg-blue-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Our Mission</h2>
+                </div>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    To democratize agricultural investment by connecting impact-driven investors with sustainable farming projects. We bridge the gap between capital and cultivation, ensuring farmers get the funding they need while investors receive attractive returns from successful harvests.
+                </p>
+                <div class="mt-6 flex items-center text-blue-600">
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    <span class="font-semibold">Empowering Sustainable Agriculture</span>
+                </div>
+            </div>
+
+            <!-- Vision -->
+            <div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl">
+                <div class="flex items-center mb-6">
+                    <div class="bg-green-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Our Vision</h2>
+                </div>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    A world where agricultural investment is transparent, accessible, and profitable for all stakeholders. We envision a future where technology and finance work hand-in-hand to create resilient food systems that nourish communities and sustain the planet.
+                </p>
+                <div class="mt-6 flex items-center text-green-600">
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    <span class="font-semibold">Building Resilient Food Systems</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What We Do Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What We Do</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Our comprehensive platform connects investors with farmers through innovative agricultural financing solutions.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Service 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-search text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Project Discovery</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Curated selection of verified agricultural projects across crops, livestock, and fisheries, ensuring quality and transparency.
+                </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-handshake text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Secure Investment</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Safe and transparent investment process with clear terms, profit-sharing models, and guaranteed returns from successful harvests.
+                </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-users text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Farmer Support</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Comprehensive support including agricultural inputs, advisory services, insurance, and market access for farmers.
+                </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-chart-line text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Performance Tracking</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Real-time monitoring of project progress, crop health, and financial performance with detailed reporting for investors.
+                </p>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Risk Management</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Comprehensive risk assessment using data-driven models to ensure sustainable returns and farmer protection.
+                </p>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                <div class="bg-primary-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-globe text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Impact Focus</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Commitment to sustainable development goals through responsible agriculture and community development.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Team</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Meet the passionate professionals driving agricultural innovation and sustainable investment.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Team Member 1 -->
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-user text-white text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Agricultural Experts</h3>
+                <p class="text-gray-600">Our team includes agronomists, farmers, and agricultural economists ensuring project quality.</p>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Financial Analysts</h3>
+                <p class="text-gray-600">Experienced financial professionals managing risk assessment and return optimization.</p>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-code text-white text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Technology Team</h3>
+                <p class="text-gray-600">Developers and data scientists building the platform that connects farmers and investors.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SDG Goals Section -->
+<section class="py-20 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Supporting UN Sustainable Development Goals</h2>
+        <p class="text-xl mb-12 max-w-2xl mx-auto">
+            Our agricultural investment platform contributes to global sustainability goals by promoting food security, economic growth, and responsible consumption.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg1.png' %}" alt="SDG 1" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold text-lg">No Poverty</h3>
+                <p class="text-sm text-primary-200 mt-2">Economic empowerment through agricultural investment</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg2.png' %}" alt="SDG 2" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold text-lg">Zero Hunger</h3>
+                <p class="text-sm text-primary-200 mt-2">Sustainable food production and security</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg8.png' %}" alt="SDG 8" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold text-lg">Decent Work</h3>
+                <p class="text-sm text-primary-200 mt-2">Creating employment in agriculture sector</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg12.png' %}" alt="SDG 12" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold text-lg">Responsible Consumption</h3>
+                <p class="text-sm text-primary-200 mt-2">Sustainable farming and resource management</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-20 bg-primary-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Join Our Mission</h2>
+        <p class="text-xl mb-8 text-primary-100">
+            Be part of the agricultural revolution. Whether you're an investor seeking returns or a farmer needing capital, Growagri connects you to opportunities that matter.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'register' %}" class="bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Get Started Today
+            </a>
+            <a href="{% url 'farm' %}" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary-700 transition-all duration-300">
+                Browse Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

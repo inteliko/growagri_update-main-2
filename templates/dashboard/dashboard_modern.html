@@ -1,0 +1,276 @@
+{% extends "base_modern.html" %}
+{% load static %}
+
+{% block title %}Dashboard - Growagri Fintech{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .stat-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    .stat-card.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    .stat-card.success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+    .stat-card.warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #dc2626 100%);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="p-4 md:p-8">
+    <!-- Welcome Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Welcome back, {{ user.first_name }}! 👋</h1>
+        <p class="text-gray-600 mt-2">Here's your investment overview and performance analytics</p>
+    </div>
+    
+    <!-- Top Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        <!-- Total Invested -->
+        <div class="stat-card primary rounded-lg p-6 card-hover shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-opacity-80 text-white mb-2">Total Invested</p>
+                    <h3 class="text-3xl font-bold">৳{{ total_invested|floatformat:2 }}</h3>
+                    <p class="text-opacity-60 text-white text-sm mt-2">Across {{ investment_count }} farms</p>
+                </div>
+                <div class="text-4xl text-white text-opacity-30">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Current Portfolio Value -->
+        <div class="stat-card success rounded-lg p-6 card-hover shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-opacity-80 text-white mb-2">Portfolio Value</p>
+                    <h3 class="text-3xl font-bold">৳{{ portfolio_value|floatformat:2 }}</h3>
+                    <p class="text-opacity-60 text-white text-sm mt-2">
+                        <i class="fas fa-arrow-up"></i> 
+                        {{ roi_percentage|floatformat:1 }}% gain
+                    </p>
+                </div>
+                <div class="text-4xl text-white text-opacity-30">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Total Returns -->
+        <div class="stat-card warning rounded-lg p-6 card-hover shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-opacity-80 text-white mb-2">Total Returns</p>
+                    <h3 class="text-3xl font-bold">৳{{ total_returns|floatformat:2 }}</h3>
+                    <p class="text-opacity-60 text-white text-sm mt-2">Generated returns</p>
+                </div>
+                <div class="text-4xl text-white text-opacity-30">
+                    <i class="fas fa-coins"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Investments -->
+        <div class="stat-card rounded-lg p-6 card-hover shadow-lg">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-gray-600 mb-2">Active Investments</p>
+                    <h3 class="text-3xl font-bold text-gray-800">{{ active_investments }}</h3>
+                    <p class="text-gray-600 text-sm mt-2">Ongoing projects</p>
+                </div>
+                <div class="text-4xl text-gray-300">
+                    <i class="fas fa-leaf"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        
+        <!-- Portfolio Breakdown Chart -->
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Portfolio Breakdown</h3>
+            <canvas id="portfolioChart"></canvas>
+            <p class="text-center text-gray-600 text-sm mt-4">Distribution across farm projects</p>
+        </div>
+        
+        <!-- ROI Trend Chart -->
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">ROI Trend (Last 6 Months)</h3>
+            <canvas id="roiChart"></canvas>
+        </div>
+    </div>
+    
+    <!-- Recent Investments -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Recent Investments</h3>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="border-b-2 border-gray-200">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Farm</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Amount</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">ROI</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Status</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    {% for investment in recent_investments %}
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3">
+                            <div>
+                                <p class="font-semibold text-gray-800">{{ investment.farm.farm_name }}</p>
+                                <p class="text-sm text-gray-500">{{ investment.farm.location }}</p>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 font-semibold text-gray-800">৳{{ investment.amount|floatformat:2 }}</td>
+                        <td class="px-4 py-3">
+                            <span class="text-green-600 font-semibold">{{ investment.roi|floatformat:1 }}%</span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold
+                                {% if investment.status == 'active' %}bg-green-100 text-green-800
+                                {% elif investment.status == 'pending' %}bg-yellow-100 text-yellow-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ investment.status|title }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-gray-600">{{ investment.date_invested|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-4 py-8 text-center text-gray-500">
+                            <i class="fas fa-inbox text-3xl mb-2"></i>
+                            <p>No investments yet. <a href="/farm/" class="text-green-600 hover:underline">Explore projects</a></p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Performance Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Best Performing Investment -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h4 class="font-semibold text-gray-800 mb-3">Best Performer</h4>
+            {% if best_investment %}
+            <div class="space-y-2">
+                <p class="text-sm text-gray-600">{{ best_investment.farm.farm_name }}</p>
+                <p class="text-2xl font-bold text-green-600">{{ best_investment.roi|floatformat:1 }}% ROI</p>
+                <p class="text-xs text-gray-500">{{ best_investment.farm.location }}</p>
+            </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No investments yet</p>
+            {% endif %}
+        </div>
+        
+        <!-- Average ROI -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h4 class="font-semibold text-gray-800 mb-3">Average ROI</h4>
+            <div class="space-y-2">
+                <p class="text-2xl font-bold text-blue-600">{{ avg_roi|floatformat:1 }}%</p>
+                <p class="text-xs text-gray-500">Across all investments</p>
+            </div>
+        </div>
+        
+        <!-- Projected Returns (Next 30 Days) -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h4 class="font-semibold text-gray-800 mb-3">Next 30 Days</h4>
+            <div class="space-y-2">
+                <p class="text-2xl font-bold text-purple-600">৳{{ projected_returns|floatformat:2 }}</p>
+                <p class="text-xs text-gray-500">Expected returns</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Portfolio Breakdown Chart
+    const portfolioCtx = document.getElementById('portfolioChart');
+    if (portfolioCtx) {
+        new Chart(portfolioCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ portfolio_labels|safe }},
+                datasets: [{
+                    data: {{ portfolio_values|safe }},
+                    backgroundColor: [
+                        '#10b981',
+                        '#3b82f6',
+                        '#f59e0b',
+                        '#8b5cf6',
+                        '#ec4899',
+                        '#14b8a6'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+    
+    // ROI Trend Chart
+    const roiCtx = document.getElementById('roiChart');
+    if (roiCtx) {
+        new Chart(roiCtx, {
+            type: 'line',
+            data: {
+                labels: {{ roi_labels|safe }},
+                datasets: [{
+                    label: 'ROI %',
+                    data: {{ roi_data|safe }},
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#10b981',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

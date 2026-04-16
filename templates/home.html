@@ -1,0 +1,321 @@
+
+{% extends "base_modern_public.html" %}
+
+{% load static %}
+
+{% block title %}Growagri - Sustainable Agriculture Investment{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                Empowering Farmers:<br>
+                <span class="text-primary-200">Investing in Sustainable Agriculture</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-primary-100 max-w-3xl mx-auto leading-relaxed">
+                Exploring cutting-edge agritech solutions to enhance productivity, sustainability, and profitability in modern agriculture.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'farm' %}" class="bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Explore Farms
+                </a>
+                <a href="{% url 'register' %}" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary-700 transition-all duration-300">
+                    Start Investing
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                GrowAgri connects you with farmers seeking investment for their agricultural projects.
+                All our projects follow a transparent profit-sharing model.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Main Description -->
+            <div class="order-2 lg:order-1">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="bg-primary-100 p-4 rounded-full">
+                        <i class="fas fa-leaf text-4xl text-primary-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center lg:text-left">Simple Investment Process</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Our platform makes agricultural investment accessible and transparent.
+                    Choose from diverse farming projects, invest securely, and earn returns from successful harvests.
+                </p>
+            </div>
+
+            <!-- Right Side - Steps -->
+            <div class="order-1 lg:order-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Step 1 -->
+                    <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-6 rounded-xl card-hover">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary-600 rounded-lg mb-4">
+                            <i class="fas fa-search text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Explore Projects</h4>
+                        <p class="text-gray-600 text-sm">Browse diverse agricultural projects across crops, livestock, and fisheries.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-6 rounded-xl card-hover">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary-600 rounded-lg mb-4">
+                            <i class="fas fa-hand-holding-usd text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Fund Your Choice</h4>
+                        <p class="text-gray-600 text-sm">Select projects that match your investment goals and expected returns.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-6 rounded-xl card-hover">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary-600 rounded-lg mb-4">
+                            <i class="fas fa-seedling text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Watch Them Grow</h4>
+                        <p class="text-gray-600 text-sm">Farmers utilize funds under GrowAgri supervision for optimal productivity.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-6 rounded-xl card-hover">
+                        <div class="flex items-center justify-center w-12 h-12 bg-primary-600 rounded-lg mb-4">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Receive Returns</h4>
+                        <p class="text-gray-600 text-sm">Returns are disbursed to your account upon project completion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Farms Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Agricultural Projects</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Discover profitable farming opportunities with transparent returns and sustainable practices.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for farm in farms %}
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="relative">
+                    <a href="{% url 'farm_detail' crop_slug=farm.category.slug farm_slug=farm.slug %}">
+                        <img src="{{ farm.images.url }}" alt="{{ farm.farm_name }}" class="w-full h-48 object-cover">
+                    </a>
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            {{ farm.custom_percentage }}% ROI
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ farm.farm_name }}</h3>
+
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Investment</p>
+                            <p class="text-lg font-semibold text-primary-600">${{ farm.price }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Duration</p>
+                            <p class="text-lg font-semibold text-gray-900">{{ farm.duration }} Months</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-500 uppercase tracking-wide">Location</p>
+                        <p class="text-gray-700">{{ farm.location }}</p>
+                    </div>
+
+                    <a href="{% url 'farm_detail' crop_slug=farm.category.slug farm_slug=farm.slug %}"
+                       class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-center block">
+                        Fund This Project
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'farm' %}" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 inline-block">
+                View All Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Finance Access Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                    Creating Access to Finance for Farmers
+                </h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    We enable individuals and institutions to fund the capital requirements of farmers.
+                    GrowAgri bundles finance with agriculture inputs, advisory services, insurance and market access for farmers.
+                </p>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    We use an agriculturally relevant and data-driven model to assess risk and return to develop funding schemes that fit the needs of smallholder farmers and investors.
+                </p>
+                <a href="{% url 'about-us' %}" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 inline-block">
+                    Learn More About Us
+                </a>
+            </div>
+            <div class="relative">
+                <img src="{% static 'images/bg.jpeg' %}" alt="Farm Finance" class="rounded-xl shadow-2xl w-full">
+                <div class="absolute -bottom-6 -left-6 bg-primary-600 text-white p-4 rounded-lg shadow-lg">
+                    <div class="text-2xl font-bold">500+</div>
+                    <div class="text-sm">Farmers Funded</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Smart Supply Chain Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <img src="{% static 'images/supply_chain.jpeg' %}" alt="Smart Supply Chain" class="rounded-xl shadow-2xl w-full">
+                <div class="absolute -top-6 -right-6 bg-primary-600 text-white p-4 rounded-lg shadow-lg">
+                    <div class="text-2xl font-bold">100%</div>
+                    <div class="text-sm">Transparent</div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                    Smart Supply Chain Management
+                </h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    Our comprehensive supply chain involves sourcing funds for farmers, providing agricultural support, coordinating cultivation, harvest collection, quality control, packaging, distribution, and market sales.
+                </p>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Through effective coordination and technology integration, we optimize operations to ensure sustainable farming practices, quality produce, and market success, fostering economic growth in agriculture.
+                </p>
+                <a href="{% url 'funders' %}" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 inline-block">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Latest News & Insights</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Stay updated with the latest trends and insights in sustainable agriculture and investment.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+            <article class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-48 object-cover">
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ post.title }}</h3>
+                    <p class="text-gray-600 mb-4">
+                        {% if post.content|length > 120 %}
+                            {{ post.content|truncatechars:120 }}...
+                        {% else %}
+                            {{ post.content }}
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'blog_detail' post.pk %}" class="text-primary-600 hover:text-primary-700 font-semibold inline-flex items-center">
+                        Read More
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'blog_list' %}" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 inline-block">
+                View All Posts
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SDG Goals Section -->
+<section class="py-20 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Supporting UN Sustainable Development Goals</h2>
+        <p class="text-xl mb-12 max-w-2xl mx-auto">
+            Our agricultural investment platform contributes to global sustainability goals by promoting food security, economic growth, and responsible consumption.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg1.png' %}" alt="SDG 1" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold">No Poverty</h3>
+                <p class="text-sm text-primary-200">Economic empowerment through agricultural investment</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg2.png' %}" alt="SDG 2" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold">Zero Hunger</h3>
+                <p class="text-sm text-primary-200">Sustainable food production and security</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg8.png' %}" alt="SDG 8" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold">Decent Work</h3>
+                <p class="text-sm text-primary-200">Creating employment in agriculture sector</p>
+            </div>
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 hover:bg-opacity-20 transition-all duration-300">
+                <img src="{% static 'images/sdg12.png' %}" alt="SDG 12" class="w-16 h-16 mx-auto mb-4">
+                <h3 class="font-semibold">Responsible Consumption</h3>
+                <p class="text-sm text-primary-200">Sustainable farming and resource management</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-20 bg-primary-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Agricultural Investment Journey?</h2>
+        <p class="text-xl mb-8 text-primary-100">
+            Join thousands of investors who are making a difference in sustainable agriculture while earning attractive returns.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'register' %}" class="bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Create Free Account
+            </a>
+            <a href="{% url 'farm' %}" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary-700 transition-all duration-300">
+                Browse Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

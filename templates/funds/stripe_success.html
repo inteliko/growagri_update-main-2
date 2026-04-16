@@ -1,0 +1,20 @@
+{% extends 'base_modern_public.html' %}
+
+{% load static %}
+
+{% block title %}Stripe Payment Successful - Growagri{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-br from-primary-600 to-primary-700 text-white py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Payment Successful</h1>
+        <p class="text-lg text-primary-100 mb-8">Thank you for your investment. Your Stripe payment has been confirmed.</p>
+        <div class="bg-white rounded-3xl shadow-xl p-10 text-left text-gray-800">
+            <p class="text-gray-700 mb-4"><strong>Order Number:</strong> {{ order.order_number }}</p>
+            <p class="text-gray-700 mb-4"><strong>Payment Method:</strong> Stripe</p>
+            <p class="text-gray-700 mb-6">We have sent a confirmation email to your registered address.</p>
+            <a href="{% url 'farm' %}" class="inline-flex items-center justify-center px-6 py-3 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-700 transition">Back to Projects</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

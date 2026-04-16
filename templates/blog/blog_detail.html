@@ -1,0 +1,79 @@
+{% extends 'base_modern_public.html' %}
+
+{% load static %}
+
+{% block title %}{{ post.title }} - Growagri Blog{% endblock %}
+
+{% block content %}
+
+<!-- Blog Detail Section -->
+<div class="bg-gray-50 py-12 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Back Link -->
+        <a href="{% url 'blog_list' %}" class="inline-flex items-center text-primary-600 hover:text-primary-700 mb-8">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Back to Blog
+        </a>
+
+        <!-- Article -->
+        <article class="bg-white rounded-lg shadow-md overflow-hidden">
+
+            <!-- Article Image -->
+            {% if post.image %}
+            <div class="h-96 bg-gray-200 overflow-hidden">
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
+            </div>
+            {% else %}
+            <div class="h-96 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+                <i class="fas fa-newspaper text-white text-8xl opacity-30"></i>
+            </div>
+            {% endif %}
+
+            <!-- Article Content -->
+            <div class="p-8 md:p-12">
+
+                <!-- Meta Information -->
+                <div class="flex flex-wrap items-center gap-6 mb-6 pb-6 border-b border-gray-200">
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-user mr-2"></i>
+                        <span>By {{ post.author_name }}</span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>{{ post.date_posted|date:"F d, Y" }}</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8">{{ post.title }}</h1>
+
+                <!-- Content -->
+                <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                    {{ post.content|linebreaks }}
+                </div>
+
+                <!-- Post Footer -->
+                <div class="mt-12 pt-8 border-t border-gray-200">
+                    <div class="flex items-center justify-between flex-wrap gap-6">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Related Categories:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inline-block bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-semibold">Agriculture</span>
+                                <span class="inline-block bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-semibold">Investment</span>
+                            </div>
+                        </div>
+                        <a href="{% url 'blog_list' %}" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                            View More Posts
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}
+<!-- Modern Footer -->
+<footer class="bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Company Info -->
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-2 mb-4">
+                    <img src="{% static 'images/logo.png' %}" alt="Growagri Logo" class="h-8 w-auto">
+                    <span class="text-xl font-bold text-primary-400">Growagri</span>
+                </div>
+                <p class="text-gray-300 mb-4 max-w-md">
+                    Empowering sustainable agriculture through innovative investment solutions.
+                    Connecting farmers with investors to build a greener, more prosperous future.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-200">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-200">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-200">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-200">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-white">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'farm' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Browse Farms</a></li>
+                    <li><a href="{% url 'about-us' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">About Us</a></li>
+                    <li><a href="{% url 'blog_list' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Blog</a></li>
+                    <li><a href="{% url 'funders' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">For Investors</a></li>
+                    <li><a href="{% url 'farmers' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">For Farmers</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-white">Support</h3>
+                <ul class="space-y-2">
+                    <li><a href="{% url 'contact' %}" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Contact Us</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Help Center</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Privacy Policy</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">Terms of Service</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors duration-200">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+                © 2024 Growagri. All rights reserved.
+            </p>
+            <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                <img src="{% static 'images/sdg1.png' %}" alt="SDG 1" class="h-8 w-auto opacity-75">
+                <img src="{% static 'images/sdg2.png' %}" alt="SDG 2" class="h-8 w-auto opacity-75">
+                <img src="{% static 'images/sdg8.png' %}" alt="SDG 8" class="h-8 w-auto opacity-75">
+                <img src="{% static 'images/sdg12.png' %}" alt="SDG 12" class="h-8 w-auto opacity-75">
+            </div>
+        </div>
+    </div>
+</footer>

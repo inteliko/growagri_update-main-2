@@ -1,0 +1,317 @@
+
+{% extends "base_modern_public.html" %}
+
+{% load static %}
+
+{% block title %}Checkout - Complete Your Investment{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="bg-gradient-to-br from-primary-600 to-primary-700 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">Complete Your Investment</h1>
+        <p class="text-xl text-primary-100">Provide your payment details to start funding agricultural projects</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-10 h-10 bg-primary-600 text-white rounded-full">
+                        <i class="fas fa-shopping-cart text-sm"></i>
+                    </div>
+                    <span class="ml-2 text-sm font-medium text-primary-600">Cart</span>
+                </div>
+                <div class="flex-1 h-1 bg-primary-600 mx-4"></div>
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-10 h-10 bg-primary-600 text-white rounded-full">
+                        <i class="fas fa-credit-card text-sm"></i>
+                    </div>
+                    <span class="ml-2 text-sm font-medium text-primary-600">Checkout</span>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 mx-4"></div>
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-10 h-10 bg-gray-300 text-gray-600 rounded-full">
+                        <i class="fas fa-check text-sm"></i>
+                    </div>
+                    <span class="ml-2 text-sm font-medium text-gray-600">Payment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Bank Information & Cart Summary -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- Bank Information -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-university text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Our Bank Information</h3>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <p class="text-sm text-gray-600 mb-2">Please use the following bank details for direct transfers:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                            <div><strong>Bank Name:</strong> XYZ Bank</div>
+                            <div><strong>Account Number:</strong> 1234567890</div>
+                            <div><strong>Routing Number:</strong> 0987654321</div>
+                            <div><strong>Swift Code:</strong> ABCDEFGHIJK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Summary -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-clipboard-list text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Investment Summary</h3>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Project</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unit Price</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                {% for cart_item in cart_items %}
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+                                                    <i class="fas fa-seedling text-primary-600"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">{{ cart_item.product.farm_name }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">{{ cart_item.quantity }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${{ cart_item.product.price }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${{ cart_item.sub_total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 bg-gray-50 rounded-lg p-5 border border-gray-200">
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-3">
+                            <span>Projects</span>
+                            <span>{{ cart_items|length }}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-3">
+                            <span>Total Units</span>
+                            <span>{{ quantity }}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-base font-semibold text-gray-900 border-t border-gray-200 pt-3">
+                            <span>Grand Total</span>
+                            <span>${{ total }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information Form -->
+            <div class="space-y-6">
+
+                <!-- Payment Form -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-money-check text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Payment Information</h3>
+                    </div>
+
+                    <p class="text-gray-600 mb-6">
+                        Choose your preferred payment method and complete your investment securely.
+                    </p>
+
+                    <form action="{% url 'place_order' %}" method="POST" class="space-y-6" id="checkout-form">
+                        {% csrf_token %}
+
+                        <!-- Payment Method Selection -->
+                        <div class="space-y-4">
+                            <h4 class="text-lg font-semibold text-gray-900">Select Payment Method</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer rounded-xl border border-gray-200 p-4 flex items-start space-x-3 hover:border-primary-500">
+                                    <input type="radio" name="payment_method" value="PayPal" checked class="sr-only payment-method">
+                                    <div class="flex-shrink-0 mt-1 w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                                        <i class="fab fa-paypal text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">PayPal</p>
+                                        <p class="text-sm text-gray-500">Pay using your PayPal account.</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer rounded-xl border border-gray-200 p-4 flex items-start space-x-3 hover:border-primary-500">
+                                    <input type="radio" name="payment_method" value="Stripe" class="sr-only payment-method">
+                                    <div class="flex-shrink-0 mt-1 w-12 h-12 rounded-lg bg-slate-50 text-sky-600 flex items-center justify-center">
+                                        <i class="fas fa-credit-card text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Stripe</p>
+                                        <p class="text-sm text-gray-500">Pay with your card securely via Stripe.</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer rounded-xl border border-gray-200 p-4 flex items-start space-x-3 hover:border-primary-500">
+                                    <input type="radio" name="payment_method" value="Bank Transfer" class="sr-only payment-method">
+                                    <div class="flex-shrink-0 mt-1 w-12 h-12 rounded-lg bg-green-50 text-green-600 flex items-center justify-center">
+                                        <i class="fas fa-university text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Bank Transfer</p>
+                                        <p class="text-sm text-gray-500">Transfer funds manually to our bank account.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bank Account Information -->
+                        <div id="bank-fields" class="space-y-4 hidden">
+                            <h4 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-university text-blue-600 mr-2"></i>
+                                Bank Account Details
+                            </h4>
+
+                            <div>
+                                <label for="bankName" class="block text-sm font-medium text-gray-700 mb-1">Bank Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="bankName" name="bank_name">
+                            </div>
+
+                            <div>
+                                <label for="accountName" class="block text-sm font-medium text-gray-700 mb-1">Account Holder Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="accountName" name="account_name">
+                            </div>
+
+                            <div>
+                                <label for="accountNumber" class="block text-sm font-medium text-gray-700 mb-1">Account Number</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="accountNumber" name="account_number">
+                            </div>
+
+                            <div>
+                                <label for="branchName" class="block text-sm font-medium text-gray-700 mb-1">Branch Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="branchName" name="branch_name">
+                            </div>
+                        </div>
+
+                        <!-- PayPal Information -->
+                        <div id="paypal-fields" class="space-y-4 border-t border-gray-200 pt-6">
+                            <h4 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fab fa-paypal text-blue-600 mr-2"></i>
+                                PayPal Account Details
+                            </h4>
+
+                            <div>
+                                <label for="paypalName" class="block text-sm font-medium text-gray-700 mb-1">PayPal Account Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="paypalName" name="paypal_account_name">
+                            </div>
+
+                            <div>
+                                <label for="paypalEmail" class="block text-sm font-medium text-gray-700 mb-1">PayPal Email Address</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" id="paypalEmail" name="paypal_email">
+                            </div>
+                        </div>
+
+                        <!-- Stripe Information -->
+                        <div id="stripe-fields" class="space-y-4 border-t border-gray-200 pt-6 hidden">
+                            <h4 class="text-lg font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-credit-card text-sky-600 mr-2"></i>
+                                Stripe Checkout
+                            </h4>
+                            <p class="text-gray-600">After submitting, you will be redirected to Stripe to complete your card payment securely.</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Proceed to Payment
+                        </button>
+                    </form>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const paymentOptions = document.querySelectorAll('input[name="payment_method"]');
+                            const paypalSection = document.getElementById('paypal-fields');
+                            const bankSection = document.getElementById('bank-fields');
+                            const stripeSection = document.getElementById('stripe-fields');
+
+                            function updateSections(selectedValue) {
+                                paypalSection.style.display = selectedValue === 'PayPal' ? 'block' : 'none';
+                                bankSection.style.display = selectedValue === 'Bank Transfer' ? 'block' : 'none';
+                                stripeSection.style.display = selectedValue === 'Stripe' ? 'block' : 'none';
+
+                                document.querySelectorAll('#paypal-fields input').forEach(input => {
+                                    input.required = selectedValue === 'PayPal';
+                                });
+                                document.querySelectorAll('#bank-fields input').forEach(input => {
+                                    input.required = selectedValue === 'Bank Transfer';
+                                });
+                            }
+
+                            paymentOptions.forEach(option => {
+                                option.addEventListener('change', function() {
+                                    updateSections(this.value);
+                                });
+                            });
+
+                            const selectedOption = document.querySelector('input[name="payment_method"]:checked');
+                            if (selectedOption) {
+                                updateSections(selectedOption.value);
+                            }
+                        });
+                    </script>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="bg-green-50 border border-green-200 rounded-xl p-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-sm font-medium text-green-800">Secure & Protected</h4>
+                            <p class="text-sm text-green-700 mt-1">
+                                Your financial information is encrypted and securely stored. We use bank-level security to protect your data.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Links -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+                    <h4 class="text-sm font-medium text-blue-800 mb-3">Need Help?</h4>
+                    <div class="space-y-2">
+                        <a href="{% url 'contact' %}" class="flex items-center text-blue-600 hover:text-blue-700 text-sm">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Contact Support
+                        </a>
+                        <a href="#" class="flex items-center text-blue-600 hover:text-blue-700 text-sm">
+                            <i class="fas fa-question-circle mr-2"></i>
+                            Investment FAQ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,124 @@
+<!-- Modern Sidebar -->
+<aside class="fixed left-0 top-16 w-64 h-screen bg-white border-r border-gray-200 overflow-y-auto hidden lg:block shadow-lg">
+    <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-6">Dashboard</h2>
+        
+        <nav class="space-y-2">
+            <!-- Overview -->
+            <a href="/accounts/dashboard/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if request.resolver_match.url_name == 'dashboard' %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-chart-line"></i>
+                <span class="font-medium">Overview</span>
+            </a>
+            
+            <!-- My Investments -->
+            <a href="/accounts/my-investments/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if 'investments' in request.path %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-portfolio"></i>
+                <span class="font-medium">My Investments</span>
+            </a>
+            
+            <!-- Portfolio -->
+            <a href="/accounts/portfolio/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if 'portfolio' in request.path %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-briefcase"></i>
+                <span class="font-medium">Portfolio</span>
+            </a>
+            
+            <!-- Analytics -->
+            <a href="/accounts/analytics/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if 'analytics' in request.path %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-chart-bar"></i>
+                <span class="font-medium">Analytics</span>
+            </a>
+            
+            <!-- Transaction History -->
+            <a href="/accounts/transactions/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if 'transactions' in request.path %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-history"></i>
+                <span class="font-medium">Transactions</span>
+            </a>
+            
+            <!-- Wallet -->
+            <a href="/accounts/wallet/" class="flex items-center space-x-3 px-4 py-3 rounded-lg {% if 'wallet' in request.path %}bg-green-50 border-l-4 border-green-600 text-green-600{% else %}text-gray-700 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-wallet"></i>
+                <span class="font-medium">Wallet</span>
+            </a>
+            
+            <!-- Explore Projects -->
+            <hr class="my-4">
+            <a href="/farm/" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-leaf"></i>
+                <span class="font-medium">Explore Projects</span>
+            </a>
+            
+            <!-- Support -->
+            <a href="/contact/" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-headset"></i>
+                <span class="font-medium">Support</span>
+            </a>
+        </nav>
+    </div>
+    
+    <!-- User Info -->
+    <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-200 bg-gray-50">
+        <div class="text-sm text-gray-600 space-y-1">
+            <p class="font-semibold text-gray-800">{{ user.get_full_name }}</p>
+            <p class="text-xs">{{ user.email }}</p>
+        </div>
+    </div>
+</aside>
+
+<!-- Mobile Sidebar (Overlay) -->
+<div id="mobile-sidebar" class="hidden fixed inset-0 z-30 lg:hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+    <aside class="absolute left-0 top-0 w-64 h-screen bg-white shadow-lg rounded-r-lg overflow-y-auto">
+        <div class="p-6">
+            <button id="close-sidebar" class="float-right text-gray-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Menu</h2>
+            
+            <nav class="space-y-2">
+                <a href="/accounts/dashboard/" class="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <i class="fas fa-chart-line"></i> Overview
+                </a>
+                <a href="/accounts/my-investments/" class="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <i class="fas fa-portfolio"></i> My Investments
+                </a>
+                <a href="/accounts/portfolio/" class="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <i class="fas fa-briefcase"></i> Portfolio
+                </a>
+                <a href="/accounts/analytics/" class="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a href="/accounts/transactions/" class="block px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-50">
+                    <i class="fas fa-history"></i> Transactions
+                </a>
+            </nav>
+        </div>
+    </aside>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileSidebar = document.getElementById('mobile-sidebar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeSidebarBtn = document.getElementById('close-sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileSidebar.classList.remove('hidden');
+        });
+    }
+    
+    if (closeSidebarBtn) {
+        closeSidebarBtn.addEventListener('click', function() {
+            mobileSidebar.classList.add('hidden');
+        });
+    }
+    
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', function() {
+            mobileSidebar.classList.add('hidden');
+        });
+    }
+});
+</script>

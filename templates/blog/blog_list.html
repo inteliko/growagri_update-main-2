@@ -1,0 +1,73 @@
+
+{% extends "base_modern_public.html" %}
+
+{% load static %}
+
+{% block title %}Blog - Growagri{% endblock %}
+
+{% block content %}
+
+<!-- Blog Section -->
+<div class="bg-gray-50 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Growagri Blog</h1>
+            <p class="text-xl text-gray-600">Insights on sustainable agriculture and investment opportunities</p>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+            
+            <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 card-hover flex flex-col">
+                
+                <!-- Blog Image -->
+                {% if post.image %}
+                <div class="h-48 bg-gray-200 overflow-hidden">
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+                    <i class="fas fa-newspaper text-white text-6xl opacity-30"></i>
+                </div>
+                {% endif %}
+
+                <!-- Blog Content -->
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ post.title }}</h3>
+                    
+                    <p class="text-gray-600 mb-4 flex-grow">
+                        {% if post.content|length > 100 %}
+                            {{ post.content|truncatechars:100 }}
+                        {% else %}
+                            {{ post.content }}
+                        {% endif %}
+                    </p>
+
+                    <!-- Meta Info -->
+                    <div class="flex items-center justify-between text-sm text-gray-500 mb-4 pb-4 border-t border-gray-200">
+                        <span><i class="fas fa-calendar mr-2"></i>{{ post.date_posted|date:"M d, Y" }}</span>
+                        <span><i class="fas fa-user mr-2"></i>{{ post.author }}</span>
+                    </div>
+
+                    <!-- Read More Button -->
+                    <a href="{% url 'blog_detail' post.pk %}" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-center">
+                        Read More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </article>
+            
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+                <p class="text-xl text-gray-600">No blog posts available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

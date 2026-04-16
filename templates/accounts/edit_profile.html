@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+{% block title %}
+  Home
+{% endblock %}
+
+{% block content %}
+  <!-- dashboard content start -->
+  <div class="container-fluid h-100 my-5 drawer_container">
+    <div class="row">
+       
+
+
+      {% include "includes/dashboard_sidebar.html" %}
+
+
+
+
+      <div class="col">
+     
+        <div class="row">
+
+          <div class="col-md-12">
+            <h2>Edit Your Profile</h2>
+            <div class="text-right">
+
+              {% if userprofile.profile_picture %}
+                  <img src="{{ userprofile.profile_picture.url }}" height="50" width="50" style="border-radius: 50%;" alt="User Profile Image">
+              {% else %}
+                  <!-- If profile picture is not available, display a placeholder or default image -->
+                  <img src="{% static 'path/to/placeholder/image.jpg' %}" height="50" width="50" style="border-radius: 50%;" alt="Placeholder Image">
+              {% endif %}
+
+           
+            
+            </div>
+            <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="id_first_name">First Name:</label>
+                {{ user_form.first_name }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="id_last_name">Last Name:</label>
+                {{ user_form.last_name }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="id_email">Email:</label>
+                {{ user_form.email }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="id_phone_number">Phone:</label>
+                {{ user_form.phone_number }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="id_profile_picture">Profile Picture:</label>
+                {{ profile_form.profile_picture }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="id_nid_number">NID Number:</label>
+                {{ profile_form.nid_number }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="id_nid_picture">NID Picture:</label>
+                {{ profile_form.nid_picture }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="id_dob">Date of Birth:</label>
+                {{ profile_form.dob }}
+              </div>
+
+              <div class="form-group col-md-6">
+                <label>Gender:</label>
+                <div class="form-check">
+                  {{ profile_form.gender }}
+                </div>
+              </div>
+            </div>
+
+            <h2>Nominee Information</h2>
+
+            <div class="form-group">
+              <label for="id_nomine_name">Nominee Name:</label>
+              {{ profile_form.nomine_name }}
+            </div>
+
+            <div class="form-group">
+              <label for="id_nomine_phone">Nominee's Phone Number:</label>
+              {{ profile_form.nomine_phone }}
+            </div>
+
+            <div class="form-group">
+              <label for="id_nomine_relation">Relation:</label>
+              {{ profile_form.nomine_relation }}
+            </div>
+
+            <div class="form-group">
+              <label for="id_nomine_nid_number">Nominee NID Number:</label>
+              {{ profile_form.nomine_nid_number }}
+            </div>
+            
+            <div class="form-group">
+              <label for="id_nomine_nid_picture">Nominee NID Picture:</label>
+              {{ profile_form.nomine_nid_picture }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+          </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- dashboard content end -->
+{% endblock %}

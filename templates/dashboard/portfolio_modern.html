@@ -1,0 +1,157 @@
+{% extends "base_modern.html" %}
+{% load static %}
+
+{% block title %}Portfolio - Growagri{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .allocation-item {
+        position: relative;
+        height: 40px;
+        margin-bottom: 20px;
+    }
+    .allocation-bar {
+        height: 100%;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 15px;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+    .allocation-bar:hover {
+        transform: scaleY(1.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="p-4 md:p-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Portfolio Overview</h1>
+        <p class="text-gray-600 mt-2">Comprehensive view of your investment portfolio</p>
+    </div>
+    
+    <!-- Portfolio Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Total Value -->
+        <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg p-8 text-white shadow-lg">
+            <p class="text-blue-100 mb-2">Total Portfolio Value</p>
+            <h3 class="text-4xl font-bold mb-2">৳{{ total_value|floatformat:2 }}</h3>
+            <p class="text-blue-100 text-sm">Across {{ investments.count }} investments</p>
+        </div>
+        
+        <!-- Total Invested -->
+        <div class="bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg p-8 text-white shadow-lg">
+            <p class="text-purple-100 mb-2">Total Invested</p>
+            <h3 class="text-4xl font-bold mb-2">৳{{ total_invested|floatformat:2 }}</h3>
+            <p class="text-purple-100 text-sm">Principal amount</p>
+        </div>
+        
+        <!-- Total Gain -->
+        <div class="bg-gradient-to-br from-green-500 to-green-700 rounded-lg p-8 text-white shadow-lg">
+            <p class="text-green-100 mb-2">Total Gain</p>
+            <h3 class="text-4xl font-bold mb-2">৳{{ total_gain|floatformat:2 }}</h3>
+            <p class="text-green-100 text-sm">
+                {% if total_invested > 0 %}
+                    {{ total_gain|add:total_invested|mul:100|div:total_invested|floatformat:1 }}% ROI
+                {% else %}
+                    0% ROI
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    
+    <!-- Asset Allocation -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        
+        <!-- Allocation Chart -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-6">Asset Allocation by Crop Type</h3>
+            
+            {% for item in allocation %}
+            <div class="allocation-item">
+                <p class="text-gray-700 font-semibold mb-2 text-sm">
+                    {{ item.crop_type }} 
+                    <span class="text-gray-500">(₹{{ item.total|floatformat:2 }})</span>
+                </p>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="allocation-bar" style="width: {{ item.total|mul:100|div:total_invested }}%; background-color: hsl({{ forloop.counter|mul:60 }}, 70%, 50%);"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Top Performers -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-6">🏆 Top Performers</h3>
+            
+            <div class="space-y-4">
+                {% for investment in top_performers %}
+                <div class="border-l-4 border-green-500 pl-4 py-2">
+                    <h4 class="font-semibold text-gray-800">{{ investment.farm.farm_name }}</h4>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-gray-600">ROI: <span class="font-bold text-green-600">{{ investment.actual_roi|floatformat:1 }}%</span></span>
+                        <span class="text-sm font-semibold">৳{{ investment.current_value|floatformat:2 }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-gray-500 text-center py-8">No investments yet</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- All Investments Table -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-6">All Investments</h3>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="border-b-2 border-gray-200">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Farm</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Amount</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Current Value</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">ROI</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Status</th>
+                        <th class="px-4 py-3 text-left text-gray-600 font-semibold">Invested Date</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    {% for investment in investments %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-3">
+                            <p class="font-semibold text-gray-800">{{ investment.farm.farm_name }}</p>
+                            <p class="text-xs text-gray-500">{{ investment.farm.location }}</p>
+                        </td>
+                        <td class="px-4 py-3 font-semibold">৳{{ investment.amount|floatformat:2 }}</td>
+                        <td class="px-4 py-3 font-semibold text-blue-600">৳{{ investment.current_value|floatformat:2 }}</td>
+                        <td class="px-4 py-3">
+                            <span class="px-3 py-1 rounded-full text-sm font-bold
+                                {% if investment.actual_roi >= 15 %}bg-green-100 text-green-800
+                                {% elif investment.actual_roi >= 5 %}bg-blue-100 text-blue-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ investment.actual_roi|floatformat:1 }}%
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold
+                                {% if investment.status == 'active' %}bg-green-100 text-green-800
+                                {% elif investment.status == 'pending' %}bg-yellow-100 text-yellow-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ investment.status|title }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-gray-600">{{ investment.date_invested|date:"M d, Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
